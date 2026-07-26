@@ -495,11 +495,8 @@ The runner parses AUC, F1, precision, recall, and confusion-matrix values from
 the evaluation log. The Wget `all-node-types` workflow also records numeric
 standard-deviation fields for its 100 evaluations.
 
-`expected_results.json` contains reference observations transcribed from the
-manual reproducibility documentation. It is marked `not_vetted`, so observed
-metrics are displayed without an automatic numerical pass/fail gate. A
-completed run may expose a numerical discrepancy with the reference without
-being classified as an execution failure.
+Reports contain only the metrics observed during the current run. No numerical
+comparison or agreement classification is performed.
 
 ## 9. Long-running execution
 
@@ -574,11 +571,9 @@ stage artifacts before deciding whether the experiment must restart.
 ## 11. Implementation map
 
 - `run.py`: stable CLI, catalog lookup, source snapshot creation, adapter
-  dispatch, reference attachment, and metric parsing.
+  dispatch, and metric parsing.
 - `experiments.json`: authoritative experiment matrix, historical Wget
   profiles, expected execution behavior, and public asset locations.
-- `expected_results.json`: manually transcribed reference observations,
-  currently reported without an automatic agreement gate.
 - `runner_common.py`: run lifecycle, safe archive extraction, downloading,
   command logging, input manifests, status classification, reports, and exit
   codes.

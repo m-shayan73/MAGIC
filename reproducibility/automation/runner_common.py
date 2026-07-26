@@ -258,7 +258,6 @@ class RunContext(object):
             "mode": spec["mode"],
             "experiment": spec["experiment"],
             "execution_status": "running",
-            "comparison_status": "not_evaluated",
             "started_at": self.started_at,
             "finished_at": None,
             "repository_commit": commit,
@@ -272,7 +271,6 @@ class RunContext(object):
             "device": detect_device(spec.get("device_policy", "unknown")),
             "metrics": {},
             "experiment_profile": spec.get("wget_profile"),
-            "reference_result": spec.get("reference_result"),
             "message": None,
             "commands": self.commands,
         }
@@ -370,7 +368,6 @@ class RunContext(object):
             "- Mode: `{}`".format(self.spec["mode"]),
             "- Experiment: `{}`".format(self.spec["experiment"]),
             "- Execution status: `{}`".format(self.result["execution_status"]),
-            "- Comparison status: `{}`".format(self.result["comparison_status"]),
             "- Device: `{}`".format(self.result["device"]["actual"]),
             "",
         ]
@@ -469,28 +466,6 @@ class RunContext(object):
                 lines.append("| {} | {} |".format(key, metrics[key]))
         else:
             lines.append("| _none reported_ |  |")
-        reference = self.result.get("reference_result")
-        lines.extend(["", "## Documented reference", ""])
-        if reference and reference.get("metrics"):
-            lines.extend(
-                [
-                    "Reference source: `{}`".format(
-                        reference.get("source", "reproducibility README")
-                    ),
-                    "",
-                    "| Metric | Reference |",
-                    "|---|---:|",
-                ]
-            )
-            for key in sorted(reference["metrics"]):
-                lines.append("| {} | {} |".format(key, reference["metrics"][key]))
-        else:
-            lines.append(
-                (reference or {}).get(
-                    "note",
-                    "No documented reference result is available for this run.",
-                )
-            )
         lines.extend(
             [
                 "",

@@ -25,7 +25,6 @@ from runner_common import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 AUTOMATION_DIR = Path(__file__).resolve().parent
 CATALOG_PATH = AUTOMATION_DIR / "experiments.json"
-EXPECTED_PATH = AUTOMATION_DIR / "expected_results.json"
 NUMBER_PATTERN = r"([-+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][-+]?[0-9]+)?)"
 
 
@@ -66,7 +65,6 @@ def snapshot_source(context):
         "adapter_wget_type2.py",
         "runner_common.py",
         "experiments.json",
-        "expected_results.json",
         "README.md",
     ):
         copy_path(AUTOMATION_DIR / name, automation_snapshot / name)
@@ -160,24 +158,6 @@ def parse_metrics(log_path):
     return metrics
 
 
-def attach_reference(spec):
-    expected = read_json(EXPECTED_PATH)
-    reference = next(
-        (
-            item
-            for item in expected.get("references", [])
-            if item.get("dataset") == spec["dataset"]
-            and item.get("mode") == spec["mode"]
-            and item.get("experiment") == spec["experiment"]
-        ),
-        None,
-    )
-    spec["reference_result"] = reference or {
-        "status": "informational",
-        "note": "No documented reference result is available for this combination.",
-    }
-
-
 def main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -206,7 +186,6 @@ def main(argv=None):
     if not spec.get("supported", False):
         print(spec.get("unsupported_reason", "This combination is unsupported."))
         return 3
-    attach_reference(spec)
     context = RunContext(
         REPO_ROOT,
         catalog["system"],
