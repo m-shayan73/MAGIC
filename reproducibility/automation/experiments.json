@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "system": "MAGIC",
+  "experiments": [
+    {
+      "dataset": "streamspot",
+      "mode": "pretrained",
+      "experiment": "baseline",
+      "supported": true,
+      "adapter": "streamspot",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "data_url": "https://raw.githubusercontent.com/sbustreamspot/sbustreamspot-data/master/all.tar.gz",
+      "model_filename": "checkpoint-streamspot.pt",
+      "model_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/checkpoints/checkpoint-streamspot.pt"
+    },
+    {
+      "dataset": "streamspot",
+      "mode": "scratch",
+      "experiment": "baseline",
+      "supported": true,
+      "adapter": "streamspot",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "data_url": "https://raw.githubusercontent.com/sbustreamspot/sbustreamspot-data/master/all.tar.gz"
+    },
+    {
+      "dataset": "wget",
+      "mode": "pretrained",
+      "experiment": "type2-corrected-order",
+      "supported": true,
+      "adapter": "wget_type2",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "wget_profile": {
+        "profile_id": "type2-corrected-order",
+        "historical_stage": "ordering-fixed-type2",
+        "classification": "historical-intermediate",
+        "upstream_commits": ["47e49bb"],
+        "ordering": "canonical-attack-first",
+        "configured_node_types": [2],
+        "effective_node_types": [2],
+        "evaluation_repetitions": 1,
+        "evaluation_seed": 2022,
+        "interpretation": "This stage fixes Wget preprocessing order while retaining the original Type-2-only graph representation."
+      },
+      "raw_files": {
+        "attack_baseline.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235033",
+        "benign.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235034"
+      },
+      "model_filename": "checkpoint-wget.pt",
+      "model_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/checkpoints/checkpoint-wget.pt"
+    },
+    {
+      "dataset": "wget",
+      "mode": "scratch",
+      "experiment": "type2-corrected-order",
+      "supported": true,
+      "adapter": "wget_type2",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "wget_profile": {
+        "profile_id": "type2-corrected-order",
+        "historical_stage": "ordering-fixed-type2",
+        "classification": "historical-intermediate",
+        "upstream_commits": ["47e49bb"],
+        "ordering": "canonical-attack-first",
+        "configured_node_types": [2],
+        "effective_node_types": [2],
+        "evaluation_repetitions": 1,
+        "evaluation_seed": 2022,
+        "interpretation": "This stage fixes Wget preprocessing order while retaining the original Type-2-only graph representation."
+      },
+      "raw_files": {
+        "attack_baseline.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235033",
+        "benign.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235034"
+      }
+    },
+    {
+      "dataset": "wget",
+      "mode": "pretrained",
+      "experiment": "five-node-types",
+      "supported": true,
+      "adapter": "wget_five",
+      "device_policy": "cpu",
+      "expected_execution": {"type": "success"},
+      "wget_profile": {
+        "profile_id": "five-node-types",
+        "historical_stage": "author-five-type-revision",
+        "classification": "historical-intermediate",
+        "upstream_commits": ["d37a311", "4abe33f"],
+        "ordering": "canonical-attack-first",
+        "configured_node_types": [0, 1, 2, 3, 5],
+        "effective_node_types": [1, 2, 3, 5],
+        "evaluation_repetitions": 1,
+        "evaluation_seed": 0,
+        "interpretation": "This reproduces the author's five-type revision exactly. The call configures [0,1,2,3,5], while that commit's pooler effectively concatenates [1,2,3,5]."
+      },
+      "raw_files": {
+        "attack_baseline.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235033",
+        "benign.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235034"
+      },
+      "model_filename": "checkpoint-wget.pt",
+      "model_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/checkpoints/checkpoint-wget.pt"
+    },
+    {
+      "dataset": "wget",
+      "mode": "scratch",
+      "experiment": "five-node-types",
+      "supported": true,
+      "adapter": "wget_five",
+      "device_policy": "cpu",
+      "expected_execution": {"type": "success"},
+      "wget_profile": {
+        "profile_id": "five-node-types",
+        "historical_stage": "author-five-type-revision",
+        "classification": "historical-intermediate",
+        "upstream_commits": ["d37a311", "4abe33f"],
+        "ordering": "canonical-attack-first",
+        "configured_node_types": [0, 1, 2, 3, 5],
+        "effective_node_types": [1, 2, 3, 5],
+        "evaluation_repetitions": 1,
+        "evaluation_seed": 0,
+        "interpretation": "This reproduces the author's five-type revision exactly. The call configures [0,1,2,3,5], while that commit's pooler effectively concatenates [1,2,3,5]."
+      },
+      "raw_files": {
+        "attack_baseline.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235033",
+        "benign.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235034"
+      }
+    },
+    {
+      "dataset": "wget",
+      "mode": "pretrained",
+      "experiment": "all-node-types",
+      "supported": true,
+      "adapter": "wget_all",
+      "device_policy": "cpu",
+      "expected_execution": {"type": "success"},
+      "wget_profile": {
+        "profile_id": "all-node-types",
+        "historical_stage": "author-final-all-type-revision",
+        "classification": "final-corrected",
+        "upstream_commits": ["4a1559e", "1a156c6"],
+        "ordering": "canonical-attack-first",
+        "configured_node_types": "all-8",
+        "effective_node_types": [0, 1, 2, 3, 4, 5, 6, 7],
+        "evaluation_repetitions": 100,
+        "evaluation_seed": "0-99",
+        "interpretation": "This is the author's final corrected Wget workflow: all eight node types, zero vectors for absent types, and 100 repeated evaluations."
+      },
+      "raw_files": {
+        "attack_baseline.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235033",
+        "benign.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235034"
+      },
+      "model_filename": "checkpoint-wget.pt",
+      "model_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/checkpoints/checkpoint-wget.pt"
+    },
+    {
+      "dataset": "wget",
+      "mode": "scratch",
+      "experiment": "all-node-types",
+      "supported": true,
+      "adapter": "wget_all",
+      "device_policy": "cpu",
+      "expected_execution": {"type": "success"},
+      "wget_profile": {
+        "profile_id": "all-node-types",
+        "historical_stage": "author-final-all-type-revision",
+        "classification": "final-corrected",
+        "upstream_commits": ["4a1559e", "1a156c6"],
+        "ordering": "canonical-attack-first",
+        "configured_node_types": "all-8",
+        "effective_node_types": [0, 1, 2, 3, 4, 5, 6, 7],
+        "evaluation_repetitions": 100,
+        "evaluation_seed": "0-99",
+        "interpretation": "This is the author's final corrected Wget workflow: all eight node types, zero vectors for absent types, and 100 repeated evaluations."
+      },
+      "raw_files": {
+        "attack_baseline.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235033",
+        "benign.tar.gz": "https://dataverse.harvard.edu/api/access/datafile/3235034"
+      }
+    },
+    {
+      "dataset": "trace",
+      "mode": "pretrained",
+      "experiment": "baseline",
+      "supported": true,
+      "adapter": "darpa_entity",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "raw_archives": [
+        {
+          "filename": "ta1-trace-e3-official-1.json.tar.gz",
+          "drive_id": "1GG1aUnPjjzzdbxznVTN8X6oVfA-K4oIV"
+        }
+      ],
+      "groundtruth_filename": "trace.txt",
+      "groundtruth_url": "https://raw.githubusercontent.com/threaTrace-detector/threaTrace/master/groundtruth/trace.txt",
+      "model_filename": "checkpoint-trace.pt",
+      "model_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/checkpoints/checkpoint-trace.pt",
+      "distance_filename": "distance_save_trace.pkl",
+      "distance_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/eval_result/distance_save_trace.pkl",
+      "distance_cache_policy": "required"
+    },
+    {
+      "dataset": "trace",
+      "mode": "scratch",
+      "experiment": "baseline",
+      "supported": true,
+      "adapter": "darpa_entity",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "raw_archives": [
+        {
+          "filename": "ta1-trace-e3-official-1.json.tar.gz",
+          "drive_id": "1GG1aUnPjjzzdbxznVTN8X6oVfA-K4oIV"
+        }
+      ],
+      "groundtruth_filename": "trace.txt",
+      "groundtruth_url": "https://raw.githubusercontent.com/threaTrace-detector/threaTrace/master/groundtruth/trace.txt"
+    },
+    {
+      "dataset": "theia",
+      "mode": "pretrained",
+      "experiment": "baseline",
+      "supported": true,
+      "adapter": "darpa_entity",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "raw_archives": [
+        {
+          "filename": "ta1-theia-e3-official-6r.json.tar.gz",
+          "drive_id": "1Kadc6CUTb4opVSDE4x6RFFnEy0P1cRp0"
+        }
+      ],
+      "groundtruth_filename": "theia.txt",
+      "groundtruth_url": "https://raw.githubusercontent.com/threaTrace-detector/threaTrace/master/groundtruth/theia.txt",
+      "model_filename": "checkpoint-theia.pt",
+      "model_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/checkpoints/checkpoint-theia.pt",
+      "distance_filename": "distance_save_theia.pkl",
+      "distance_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/eval_result/distance_save_theia.pkl",
+      "distance_cache_policy": "required"
+    },
+    {
+      "dataset": "theia",
+      "mode": "scratch",
+      "experiment": "baseline",
+      "supported": true,
+      "adapter": "darpa_entity",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "raw_archives": [
+        {
+          "filename": "ta1-theia-e3-official-6r.json.tar.gz",
+          "drive_id": "1Kadc6CUTb4opVSDE4x6RFFnEy0P1cRp0"
+        }
+      ],
+      "groundtruth_filename": "theia.txt",
+      "groundtruth_url": "https://raw.githubusercontent.com/threaTrace-detector/threaTrace/master/groundtruth/theia.txt"
+    },
+    {
+      "dataset": "cadets",
+      "mode": "pretrained",
+      "experiment": "baseline",
+      "supported": true,
+      "adapter": "darpa_entity",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "raw_archives": [
+        {
+          "filename": "ta1-cadets-e3-official.json.tar.gz",
+          "drive_id": "1AcWrYiBmgAqp7DizclKJYYJJBQbnDMfb"
+        },
+        {
+          "filename": "ta1-cadets-e3-official-2.json.tar.gz",
+          "drive_id": "1EycO23tEvZVnN3VxOHZ7gdbSCwqEZTI1"
+        }
+      ],
+      "groundtruth_filename": "cadets.txt",
+      "groundtruth_url": "https://raw.githubusercontent.com/threaTrace-detector/threaTrace/master/groundtruth/cadets.txt",
+      "model_filename": "checkpoint-cadets.pt",
+      "model_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/checkpoints/checkpoint-cadets.pt",
+      "distance_filename": "distance_save_cadets.pkl",
+      "distance_url": "https://raw.githubusercontent.com/m-shayan73/MAGIC/main/eval_result/distance_save_cadets.pkl",
+      "distance_cache_policy": "required"
+    },
+    {
+      "dataset": "cadets",
+      "mode": "scratch",
+      "experiment": "baseline",
+      "supported": true,
+      "adapter": "darpa_entity",
+      "device_policy": "cpu",
+      "expected_execution": {
+        "type": "success"
+      },
+      "raw_archives": [
+        {
+          "filename": "ta1-cadets-e3-official.json.tar.gz",
+          "drive_id": "1AcWrYiBmgAqp7DizclKJYYJJBQbnDMfb"
+        },
+        {
+          "filename": "ta1-cadets-e3-official-2.json.tar.gz",
+          "drive_id": "1EycO23tEvZVnN3VxOHZ7gdbSCwqEZTI1"
+        }
+      ],
+      "groundtruth_filename": "cadets.txt",
+      "groundtruth_url": "https://raw.githubusercontent.com/threaTrace-detector/threaTrace/master/groundtruth/cadets.txt"
+    }
+  ]
+}

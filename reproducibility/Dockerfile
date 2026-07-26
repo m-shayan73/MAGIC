@@ -36,6 +36,7 @@ RUN conda create -n magic_env python=3.8 -y && \
 RUN wget -O /tmp/dgl.tar.bz2 https://anaconda.org/dglteam/dgl/1.0.0.cu116/download/linux-64/dgl-1.0.0.cu116-py38_0.tar.bz2 && \
     conda run -n magic_env conda install -y /tmp/dgl.tar.bz2 && \
     conda run -n magic_env conda install -y networkx psutil requests tqdm && \
+    conda run -n magic_env python -m pip install "gdown==5.2.0" && \
     rm /tmp/dgl.tar.bz2 && \
     conda clean -a
 

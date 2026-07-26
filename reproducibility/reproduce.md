@@ -31,23 +31,25 @@
 
 5) Alternatively, we have provided a [Dockerfile](./Dockerfile) for ease.
 
-    1) Docker build:
+    From the repository root, build the image with the Dockerfile in the
+    reproducibility directory:
 
         ```
-        docker build -t magic .
+        docker build -f reproducibility/Dockerfile -t magic .
         ```
 
-    2) Navigate to the downloaded / cloned MAGIC repository and run the following command to start the container with the current directory (i.e. MAGIC's repository) mounted (inside the workspace folder of the container)
+    Start the container with the repository mounted at `/workspace`:
 
         ```
-        docker run -it -v "$(pwd)":/workspace magic
+        docker run --rm -it -v "$(pwd)":/workspace -w /workspace magic bash
         ```
 
-    3) To find the current / mounted directory inside the container:
+    The detailed automation instructions, including dataset commands and input
+    handling, are in [automation/README.md](./automation/README.md). For
+    example, inside the container:
 
         ```
-        cd workspace
+        python reproducibility/automation/run.py list --json
         ```
 
 6) Follow the instructions mentioned in [MAGIC's readme](https://github.com/FDUDSDE/MAGIC) to download the datasets and run the code.
-

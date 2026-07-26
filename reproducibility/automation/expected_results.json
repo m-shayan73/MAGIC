@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "system": "MAGIC",
+  "status": "not_vetted",
+  "notes": [
+    "These are reference observations transcribed from reproducibility/readme.md and its screenshots.",
+    "The initial runner displays observed metrics without automatic pass/fail comparison.",
+    "CADETS scratch is expected to complete successfully while reproducing the documented numerical deviation."
+  ],
+  "references": [
+    {
+      "dataset": "streamspot",
+      "mode": "pretrained",
+      "experiment": "baseline",
+      "source": "reproducibility/assets/streamspot_results_0.png",
+      "metrics": {
+        "auc": 1.0,
+        "f1": 0.9999999995,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 100,
+        "fn": 0,
+        "tp": 100,
+        "fp": 0
+      }
+    },
+    {
+      "dataset": "streamspot",
+      "mode": "scratch",
+      "experiment": "baseline",
+      "source": "reproducibility/assets/streamspot_results_1.png",
+      "metrics": {
+        "auc": 1.0,
+        "f1": 0.9999999995,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tn": 100,
+        "fn": 0,
+        "tp": 100,
+        "fp": 0
+      }
+    },
+    {
+      "dataset": "wget",
+      "mode": "pretrained",
+      "experiment": "type2-corrected-order",
+      "source": "reproducibility/assets/wget_results_0_1.png",
+      "metrics": {
+        "auc": 0.9616,
+        "f1": 0.9795918362349021,
+        "precision": 1.0,
+        "recall": 0.96,
+        "tn": 25,
+        "fn": 1,
+        "tp": 24,
+        "fp": 0
+      }
+    },
+    {
+      "dataset": "wget",
+      "mode": "scratch",
+      "experiment": "type2-corrected-order",
+      "source": "reproducibility/assets/wget_results_1_1_correct_order.png",
+      "metrics": {
+        "auc": 0.9184,
+        "f1": 0.8799999995,
+        "precision": 0.88,
+        "recall": 0.88,
+        "tn": 22,
+        "fn": 3,
+        "tp": 22,
+        "fp": 3
+      }
+    },
+    {
+      "dataset": "wget",
+      "mode": "pretrained",
+      "experiment": "five-node-types",
+      "source": "reproducibility/assets/wget_results_0_5.png",
+      "metrics": {
+        "auc": 0.9392,
+        "f1": 0.9166666661675347,
+        "precision": 0.9565217391304348,
+        "recall": 0.88,
+        "tn": 24,
+        "fn": 3,
+        "tp": 22,
+        "fp": 1
+      }
+    },
+    {
+      "dataset": "wget",
+      "mode": "scratch",
+      "experiment": "five-node-types",
+      "source": "reproducibility/assets/wget_results_1_5.png",
+      "metrics": {
+        "auc": 0.9472,
+        "f1": 0.9199999995,
+        "precision": 0.92,
+        "recall": 0.92,
+        "tn": 23,
+        "fn": 2,
+        "tp": 23,
+        "fp": 2
+      }
+    },
+    {
+      "dataset": "wget",
+      "mode": "pretrained",
+      "experiment": "all-node-types",
+      "source": "reproducibility/assets/wget_results_0_all.png",
+      "metrics": {
+        "auc": 0.9738559999999999,
+        "auc_std": 0.018954726692833105,
+        "f1": 0.9435879819624557,
+        "f1_std": 0.02240074260209074,
+        "precision": 0.9138507541406342,
+        "precision_std": 0.043351874379687245,
+        "recall": 0.9775999999999999,
+        "recall_std": 0.031658174299855,
+        "tn": 22.62,
+        "tn_std": 1.3021520648526423,
+        "fn": 0.56,
+        "fn_std": 0.7914543574963752,
+        "tp": 24.44,
+        "tp_std": 0.7914543574963752,
+        "fp": 2.38,
+        "fp_std": 1.3021520648526423
+      }
+    },
+    {
+      "dataset": "wget",
+      "mode": "scratch",
+      "experiment": "all-node-types",
+      "source": "reproducibility/assets/wget_results_1_all.png",
+      "metrics": {
+        "auc": 0.9771679999999999,
+        "auc_std": 0.015761185742195927,
+        "f1": 0.9474368661647224,
+        "f1_std": 0.01946924522041528,
+        "precision": 0.9444183028852662,
+        "precision_std": 0.043998316638132216,
+        "recall": 0.9528,
+        "recall_std": 0.030662028634778862,
+        "tn": 23.52,
+        "tn_std": 1.2687001221722962,
+        "fn": 1.18,
+        "fn_std": 0.7665507158694721,
+        "tp": 23.82,
+        "tp_std": 0.7665507158694722,
+        "fp": 1.48,
+        "fp_std": 1.2687001221722964
+      }
+    },
+    {
+      "dataset": "trace",
+      "mode": "pretrained",
+      "experiment": "baseline",
+      "source": "reproducibility/assets/trace_results_0.png",
+      "metrics": {
+        "auc": 0.9998153809050484,
+        "f1": 0.995736028228789,
+        "precision": 0.9917104937282383,
+        "recall": 0.9997943776987928,
+        "tn": 615452,
+        "fn": 14,
+        "tp": 68072,
+        "fp": 569
+      }
+    },
+    {
+      "dataset": "trace",
+      "mode": "scratch",
+      "experiment": "baseline",
+      "source": "reproducibility/assets/trace_result_1.png",
+      "metrics": {
+        "auc": 0.9998153809050484,
+        "f1": 0.995736028228789,
+        "precision": 0.9917104937282383,
+        "recall": 0.9997943776987928,
+        "tn": 615452,
+        "fn": 14,
+        "tp": 68072,
+        "fp": 569
+      }
+    },
+    {
+      "dataset": "theia",
+      "mode": "pretrained",
+      "experiment": "baseline",
+      "source": "reproducibility/assets/theia_results_0.png",
+      "metrics": {
+        "auc": 0.9987304341522164,
+        "f1": 0.991055525697366,
+        "precision": 0.9823077519981377,
+        "recall": 0.9999605039693511,
+        "tn": 318992,
+        "fn": 1,
+        "tp": 25318,
+        "fp": 456
+      }
+    },
+    {
+      "dataset": "theia",
+      "mode": "scratch",
+      "experiment": "baseline",
+      "source": "reproducibility/assets/theia_results_1.png",
+      "metrics": {
+        "auc": 0.998873181514585,
+        "f1": 0.9921040767742721,
+        "precision": 0.9843701399688958,
+        "recall": 0.9999605039693511,
+        "tn": 319046,
+        "fn": 1,
+        "tp": 25318,
+        "fp": 402
+      }
+    },
+    {
+      "dataset": "cadets",
+      "mode": "pretrained",
+      "experiment": "baseline",
+      "source": "reproducibility/assets/cadets_results_0.png",
+      "metrics": {
+        "auc": 0.9977379100520937,
+        "f1": 0.9701373902123143,
+        "precision": 0.9440883977900553,
+        "recall": 0.9976646426903316,
+        "tn": 343568,
+        "fn": 30,
+        "tp": 12816,
+        "fp": 759
+      }
+    },
+    {
+      "dataset": "cadets",
+      "mode": "scratch",
+      "experiment": "baseline",
+      "finding": "documented-deviation-reproduced",
+      "source": "reproducibility/assets/cadets_results_1.png",
+      "metrics": {
+        "auc": 0.9915197696169827,
+        "f1": 0.8972348612481608,
+        "precision": 0.8151233782752481,
+        "recall": 0.9977424879339872,
+        "tn": 341420,
+        "fn": 29,
+        "tp": 12817,
+        "fp": 2907
+      }
+    }
+  ]
+}
