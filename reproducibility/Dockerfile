@@ -38,7 +38,7 @@ RUN wget -O /tmp/dgl.tar.bz2 https://anaconda.org/dglteam/dgl/1.0.0.cu116/downlo
     conda run -n magic_env conda install -y networkx psutil requests tqdm && \
     conda run -n magic_env python -m pip install "gdown==5.2.0" && \
     rm /tmp/dgl.tar.bz2 && \
-    conda clean -a
+    conda clean -a -y
 
 # Set the default environment when running the container
 ENV CONDA_DEFAULT_ENV=magic_env
